@@ -1,0 +1,33 @@
+## User-specific files
+*.rsuser
+*.suo
+*.user
+*.userprev
+*.userdefaults
+*.sln.docstates
+
+## Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+## Visual Studio 2015/2017/2019/2022 cache stage or files
+.vs/
+*.code-workspace
+
+## Backup/History folders
+.history/
+
+## Tools
+_ReSharper*/
+*.ReSharper
+*.DotSettings.user

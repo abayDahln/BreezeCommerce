@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 11, 8.5" name="DataClasses1">
+  <DataContextMoniker Name="/DataClasses1DataContext" />
+  <nestedChildShapes>
+    <classShape Id="52ef0af5-5bab-460e-bab0-27a551c5a870" absoluteBounds="3.5, 3.875, 2, 1.7708968098958326">
+      <DataClassMoniker Name="/DataClasses1DataContext/MsProduct" />
+      <nestedChildShapes>
+        <elementListCompartment Id="49499b54-5432-48ef-b742-9b1030bf2b0a" absoluteBounds="3.515, 4.335, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="c833a0c4-58d0-4a65-a852-ac0011f17644" absoluteBounds="6.25, 0.875, 2, 1.7708968098958331">
+      <DataClassMoniker Name="/DataClasses1DataContext/TrOrderDetail" />
+      <nestedChildShapes>
+        <elementListCompartment Id="9d325020-7fb2-4e74-8a81-7f4f4665e44f" absoluteBounds="6.265, 1.335, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="0e8e7f6d-9cf0-4cda-9c6e-1174dc8bdbda" absoluteBounds="0.75, 0.875, 2, 1.7708968098958331">
+      <DataClassMoniker Name="/DataClasses1DataContext/MsUserAuth" />
+      <nestedChildShapes>
+        <elementListCompartment Id="195d2783-af0c-4024-bf9b-4fdd7f3311e8" absoluteBounds="0.765, 1.335, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="3b69a752-65c8-462b-8ce3-5de87777feba" absoluteBounds="3.5, 0.875, 2, 1.7708968098958331">
+      <DataClassMoniker Name="/DataClasses1DataContext/TrOrder" />
+      <nestedChildShapes>
+        <elementListCompartment Id="5a47979b-57b7-4629-b573-e61ad5e7f82e" absoluteBounds="3.515, 1.335, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(5.5 : 4.76044840494792); (7.25 : 4.76044840494792); (7.25 : 2.64589680989583)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/DataClasses1DataContext/MsProduct/MsProduct_TrOrderDetail" />
+      <nodes>
+        <classShapeMoniker Id="52ef0af5-5bab-460e-bab0-27a551c5a870" />
+        <classShapeMoniker Id="c833a0c4-58d0-4a65-a852-ac0011f17644" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.5 : 1.76044840494792); (6.25 : 1.76044840494792)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/DataClasses1DataContext/TrOrder/TrOrder_TrOrderDetail" />
+      <nodes>
+        <classShapeMoniker Id="3b69a752-65c8-462b-8ce3-5de87777feba" />
+        <classShapeMoniker Id="c833a0c4-58d0-4a65-a852-ac0011f17644" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(2.75 : 1.76044840494792); (3.5 : 1.76044840494792)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/DataClasses1DataContext/MsUserAuth/MsUserAuth_TrOrder" />
+      <nodes>
+        <classShapeMoniker Id="0e8e7f6d-9cf0-4cda-9c6e-1174dc8bdbda" />
+        <classShapeMoniker Id="3b69a752-65c8-462b-8ce3-5de87777feba" />
+      </nodes>
+    </associationConnector>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>

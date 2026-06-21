@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="BreezeCommerceDB" Class="DataClasses1DataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="AppSettings" ConnectionString="Data Source=MYBOOKHYPEAMD;Initial Catalog=BreezeCommerceDB;Integrated Security=True;Trust Server Certificate=True" SettingsObjectName="BreezeCommerce.Properties.Settings" SettingsPropertyName="BreezeCommerceDBConnectionString" Provider="System.Data.SqlClient" />
+  <Table Name="dbo.MsProduct" Member="MsProducts">
+    <Type Name="MsProduct">
+      <Column Name="Id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="ProductName" Type="System.String" DbType="VarChar(255) NOT NULL" CanBeNull="false" />
+      <Column Name="ProductCategory" Type="System.String" DbType="VarChar(255) NOT NULL" CanBeNull="false" />
+      <Column Name="Price" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
+      <Column Name="Stock" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Association Name="MsProduct_TrOrderDetail" Member="TrOrderDetails" ThisKey="Id" OtherKey="ProductId" Type="TrOrderDetail" />
+    </Type>
+  </Table>
+  <Table Name="dbo.TrOrderDetail" Member="TrOrderDetails">
+    <Type Name="TrOrderDetail">
+      <Column Name="Id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="OrderId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ProductId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="TotalQty" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
+      <Column Name="SubTotal" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
+      <Association Name="MsProduct_TrOrderDetail" Member="MsProduct" ThisKey="ProductId" OtherKey="Id" Type="MsProduct" IsForeignKey="true" />
+      <Association Name="TrOrder_TrOrderDetail" Member="TrOrder" ThisKey="OrderId" OtherKey="Id" Type="TrOrder" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.MsUserAuth" Member="MsUserAuths">
+    <Type Name="MsUserAuth">
+      <Column Name="Id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Email" Type="System.String" DbType="VarChar(255) NOT NULL" CanBeNull="false" />
+      <Column Name="Password" Type="System.String" DbType="VarChar(255) NOT NULL" CanBeNull="false" />
+      <Column Name="FullName" Type="System.String" DbType="VarChar(255) NOT NULL" CanBeNull="false" />
+      <Column Name="Role" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Association Name="MsUserAuth_TrOrder" Member="TrOrders" ThisKey="Id" OtherKey="CustomerUserId" Type="TrOrder" />
+    </Type>
+  </Table>
+  <Table Name="dbo.TrOrder" Member="TrOrders">
+    <Type Name="TrOrder">
+      <Column Name="Id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="CustomerUserId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="OrderDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="PaymentVia" Type="System.String" DbType="VarChar(255) NOT NULL" CanBeNull="false" />
+      <Column Name="TotalPrice" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
+      <Association Name="TrOrder_TrOrderDetail" Member="TrOrderDetails" ThisKey="Id" OtherKey="OrderId" Type="TrOrderDetail" />
+      <Association Name="MsUserAuth_TrOrder" Member="MsUserAuth" ThisKey="CustomerUserId" OtherKey="Id" Type="MsUserAuth" IsForeignKey="true" />
+    </Type>
+  </Table>
+</Database>
